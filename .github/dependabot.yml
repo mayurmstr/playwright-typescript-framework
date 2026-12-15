@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      lint-and-types:
+        patterns: ['eslint*', '@eslint/*', 'typescript-eslint', 'prettier', '@types/*']
+    ignore:
+      # Upgrade Playwright deliberately: the Docker image tag and visual baselines move with it.
+      - dependency-name: '@playwright/test'
+      # typescript-eslint does not yet support TypeScript 7.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

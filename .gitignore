@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Playwright output
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+playwright/.auth/
+reports/
+
+# Allure
+allure-results/
+allure-report/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log
+
+# The maintainer's global gitignore ignores any path named "report".
+# No source path in this repo uses that name; if one is ever added, negate it here, e.g.:
+# !src/report/
