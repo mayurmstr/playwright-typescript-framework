@@ -1,0 +1,45 @@
+name: Bug report
+description: A test fails, flakes, or the framework behaves unexpectedly
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: A clear description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. npm ci
+        2. npx playwright test --project=chromium tests/ui/cart.spec.ts
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: dropdown
+    id: project
+    attributes:
+      label: Playwright project
+      multiple: true
+      options:
+        [setup, chromium, logged-out, firefox, webkit, mobile-chrome, mobile-safari, visual, api]
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: macOS 15 / Node 22 / local, or CI run link
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or trace
+      description: Paste the error output. Attach trace.zip from test-results/ if available.
+      render: shell
